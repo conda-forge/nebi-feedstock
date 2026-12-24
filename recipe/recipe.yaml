@@ -7,17 +7,19 @@ recipe:
 
 source:
   url: https://github.com/nebari-dev/nebi/archive/refs/tags/v${{ version }}.tar.gz
-  sha256: 2df562ae6df0d2017599353cffff890dcc4e69e4fc42ff8e17b37df879083a75
+  sha256: d20c5fb80a2fda96cb2f65bb1bae3fb2707953ce2919742b7fba319fedada282
   target_directory: src
 
 build:
-  number: 0
+  number: 1
 
 outputs:
   - package:
       name: nebi-desktop
       version: ${{ version }}
     build:
+      # webkit2gtk4.1 is not available for linux-aarch64
+      skip: linux and aarch64
       script:
         - if: unix
           then: build-desktop.sh
@@ -105,6 +107,8 @@ outputs:
       name: nebi
       version: ${{ version }}
     build:
+      # webkit2gtk4.1 is not available for linux-aarch64
+      skip: linux and aarch64
       always_include_files:
         - if: unix
           then:
